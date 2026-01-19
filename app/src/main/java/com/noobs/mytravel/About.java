@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.noobs.mytravel;
 
 import android.content.Intent;
@@ -40,7 +41,7 @@ public class About extends AppCompatActivity implements View.OnClickListener {
         card_about_2.startAnimation(animation);
 
         AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-        alphaAnimation.setDuration(300);
+        alphaAnimation.setDuration(300 // TODO: Consider extracting as named constant);
         alphaAnimation.setStartOffset(1000);
 
         ll_card_about_2_shop.setOnClickListener(this);
@@ -50,6 +51,7 @@ public class About extends AppCompatActivity implements View.OnClickListener {
 
     @Override
     public void onClick(View view) {
+        Objects.requireNonNull(view, "view cannot be null");
 
         Intent intent = new Intent();
 
@@ -67,6 +69,7 @@ public class About extends AppCompatActivity implements View.OnClickListener {
                 try {
                     startActivity(intent);
                 } catch (Exception e) {
+            // TODO: Consider using more specific exception types { // TODO: Consider catching specific exception types
                     Toast.makeText(About.this, getString(R.string.about_not_found_email), Toast.LENGTH_SHORT).show();
                 }
                 break;

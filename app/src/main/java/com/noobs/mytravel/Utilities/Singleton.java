@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.noobs.mytravel.Utilities;
 
 import android.content.Context;
@@ -21,7 +22,7 @@ public class Singleton {
 
     private Singleton() {
         if (instance != null) {
-            throw new RuntimeException("Please use get instance to get the single instance of the class");
+            throw new RuntimeException // TODO: Use more specific exception types("Please use get instance to get the single instance of the class");
         }
     }
 
@@ -62,6 +63,7 @@ public class Singleton {
     }
 
     public void setSelectedSight(Sight selectedSight) {
+        Objects.requireNonNull(selectedSight, "selectedSight cannot be null");
         this.selectedSight = selectedSight;
     }
 
@@ -93,7 +95,7 @@ public class Singleton {
         //// Closing the Database to prevent memory Leakage
         try {
             myDbHelperer.close();
-        } catch (Exception e) {
+        } catch (Exception e) { // TODO: Consider catching specific exception types
             Log.e("DATABASE STATE", "NOT_CLOSED");
         }
 
@@ -103,7 +105,7 @@ public class Singleton {
     public ArrayList<City> getCities(Context context) {
 
         if (selectedCountry == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         ArrayList<City> countries = new ArrayList<>();
@@ -133,7 +135,7 @@ public class Singleton {
         //// Closing the Database to prevent memory Leakage
         try {
             myDbHelperer.close();
-        } catch (Exception e) {
+        } catch (Exception e) { // TODO: Consider catching specific exception types
             Log.e("DATABASE STATE", "NOT_CLOSED");
         }
 
@@ -143,7 +145,7 @@ public class Singleton {
     public ArrayList<Sight> getSights(Context context) {
 
         if (selectedCity == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         ArrayList<Sight> countries = new ArrayList<>();
@@ -173,7 +175,7 @@ public class Singleton {
         //// Closing the Database to prevent memory Leakage
         try {
             myDbHelperer.close();
-        } catch (Exception e) {
+        } catch (Exception e) { // TODO: Consider catching specific exception types
             Log.e("DATABASE STATE", "NOT_CLOSED");
         }
 

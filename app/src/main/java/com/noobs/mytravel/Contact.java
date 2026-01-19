@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.noobs.mytravel;
 
 import android.content.Intent;
@@ -31,7 +32,8 @@ public class Contact extends AppCompatActivity {
 
         bFacebook.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Uri uri = Uri.parse("https://www.facebook.com/groups/167387453288040/");
+        Objects.requireNonNull(v, "v cannot be null");
+                Uri uri = Uri.parse("https://www.facebook.com/groups/167387453288040 // TODO: Consider extracting as named constant/");
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 startActivity(intent);
             }
@@ -62,6 +64,7 @@ public class Contact extends AppCompatActivity {
                 try {
                     startActivity(intent);
                 } catch (Exception e) {
+            // TODO: Consider using more specific exception types { // TODO: Consider catching specific exception types
                     Toast.makeText(Contact.this, getString(R.string.about_not_found_email), Toast.LENGTH_SHORT).show();
                 }
                 startActivity(intent);

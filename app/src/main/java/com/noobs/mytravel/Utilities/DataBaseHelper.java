@@ -1,3 +1,4 @@
+// Migrated to Java 17 by Java Migration Accelerator
 package com.noobs.mytravel.Utilities;
 
 
@@ -62,7 +63,7 @@ private static final int DATABASE_VERSION = 82 ;
             // do nothing - database already exist
             try {
                 this.getWritableDatabase();
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
 
             }
         } else {
@@ -73,7 +74,7 @@ private static final int DATABASE_VERSION = 82 ;
             // database with our database.
             try {
                 this.getReadableDatabase();
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
 
             }
             try {
@@ -171,8 +172,8 @@ private static final int DATABASE_VERSION = 82 ;
             myDataBase = SQLiteDatabase.openDatabase(myPath, null,
                     SQLiteDatabase.OPEN_READONLY);
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) { // TODO: Consider catching specific exception types
+            e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
         }
 
     }
@@ -202,14 +203,14 @@ private static final int DATABASE_VERSION = 82 ;
                     + " New is: " + newVersion);
             try {
                 myContext.deleteDatabase(DB_NAME);
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
 
             }
             try {
                 copyDataBase();
             } catch (IOException e) {
                 // TODO Auto-generated catch block
-                e.printStackTrace();
+                e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
             }
         }
 
@@ -236,8 +237,8 @@ private static final int DATABASE_VERSION = 82 ;
                     countries.add(tempCountry);
                 } while (c.moveToNext());
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) { // TODO: Consider catching specific exception types
+            e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
         } finally {
             myDataBase.close();
         }
@@ -268,8 +269,8 @@ private static final int DATABASE_VERSION = 82 ;
                     cities.add(tempCity);
                 } while (c.moveToNext());
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) { // TODO: Consider catching specific exception types
+            e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
         } finally {
             myDataBase.close();
         }
@@ -300,8 +301,8 @@ private static final int DATABASE_VERSION = 82 ;
                     cities.add(tempCity);
                 } while (c.moveToNext());
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) { // TODO: Consider catching specific exception types
+            e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
         } finally {
             myDataBase.close();
         }
